@@ -9,22 +9,21 @@
 # Public variables:
 #
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+typeset -g HISTFILE
+typeset -g HISTSIZE
+typeset -g SAVEHIST
 
 history_plugin_init() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_save history HISTFILE
-    typeset -g HISTFILE="${ZSH_STATE_HOME}/history"
+    zplugins_envvar_save history HISTFILE
+    HISTFILE="${ZSH_STATE_HOME}/history"
 
-    @zplugins_envvar_save history HISTSIZE
-    typeset -g HISTSIZE=10000           # Maximum lines kept in memory
+    zplugins_envvar_save history HISTSIZE
+    HISTSIZE=10000                  # Maximum lines kept in memory
 
-    @zplugins_envvar_save history SAVEHIST
-    typeset -g SAVEHIST=100000          # Maximum lines saved to ${HISTFILE}
+    zplugins_envvar_save history SAVEHIST
+    SAVEHIST=100000                 # Maximum lines saved to ${HISTFILE}
 
     setopt EXTENDED_HISTORY         # Write the history file in the ':start:elapsed;command' format.
     setopt SHARE_HISTORY            # Share history between all sessions.
@@ -42,9 +41,9 @@ history_plugin_init() {
 history_plugin_unload() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_restore history HISTFILE
-    @zplugins_envvar_restore history HISTSIZE
-    @zplugins_envvar_restore history SAVEHIST
+    zplugins_envvar_restore history HISTFILE
+    zplugins_envvar_restore history HISTSIZE
+    zplugins_envvar_restore history SAVEHIST
 }
 
 
@@ -63,9 +62,9 @@ function he() {
         history 1 | egrep --color=auto "$@"
     fi
 }
-@zplugins_remember_fn history he
+zplugins_remember_fn history he
 
 function hf() {
     eval $( ([ -n "${ZSH_NAME}" ] && fc -l 1 || history) | fzf +s --tac | sed 's/ *[0-9]* *//')
 }
-@zplugins_remember_fn history hf
+zplugins_remember_fn history hf
