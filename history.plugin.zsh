@@ -6,7 +6,11 @@
 # @version: 0.1.1
 # @license: MIT AND Apache-2.0
 #
-# Public variables:
+# ### Variables:
+#
+# * `HISTFILE`: 
+# * `HISTSIZE`: 
+# * `SAVEHIST`: 
 #
 
 typeset -g HISTFILE
